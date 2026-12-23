@@ -2,4 +2,4 @@
 
 신입 게임 기획자 이우현의 포트폴리오 사이트입니다.
 
-https://blust0ne.github.io/woohyun-portfolio/
+https://blust0ne.github.io/LWH-portfolio/
