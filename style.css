@@ -72,7 +72,7 @@ h4{font-size:17px;font-weight:700;margin-bottom:10px}
 .abilities dt,.abilities dd{padding-block:8px;border-top:1px solid var(--line)}
 .abilities dt{font-weight:700;padding-right:24px}
 .abilities dd{color:var(--sub)}
-.abilities .wide{grid-column:1/-1}
+.abilities .wide{grid-column:1/-1}.abilities .wide dl{grid-template-columns:190px minmax(0,1fr);margin-top:24px}.abilities .wide dt:first-of-type,.abilities .wide dd:first-of-type{border-top:2px solid var(--ink)}
 .loops{width:100%;border-collapse:collapse;margin-top:16px;text-align:left}
 .loops th,.loops td{padding:14px 28px 14px 0;border-top:1px solid var(--line);vertical-align:top}
 .loops thead th,.loops thead td{border-top:0;padding-block:0 8px;color:var(--leaf);font-weight:700}
@@ -249,10 +249,10 @@ h4{font-size:17px;font-weight:700;margin-bottom:10px}
 .trip-list time{align-self:end;font-size:14px;line-height:1.4;color:var(--sub);font-variant-numeric:tabular-nums}
 .trip-list h3{grid-column:1;font-size:17px;font-weight:700;letter-spacing:-.01em;line-height:1.35}
 .trip-list .thumbs{grid-column:2;grid-row:1/3;align-self:center;margin-top:0;gap:6px;flex-wrap:nowrap}
-.trip-list .thumbs button{width:102px;height:68px}
+.trip-list .thumbs span{display:block;overflow:hidden;background:#0a1210;width:102px;height:68px}
 .fan-life{display:grid;grid-template-columns:minmax(0,1fr) 316px;gap:24px clamp(28px,3.6vw,48px);margin-top:24px;align-items:start}
 .fan-life .trip-list{margin-top:0;column-gap:32px}
-.fan-life .trip-list .thumbs button{width:78px;height:54px}.fan-life .trip-list li{padding-block:8px;gap:0 12px}
+.fan-life .trip-list .thumbs span{width:78px;height:54px}.fan-life .trip-list li{padding-block:8px;gap:0 12px}
 .goods-pic{grid-column:2;grid-row:1/3}
 .goods-pic button{display:block;width:100%;aspect-ratio:1191/2000;overflow:hidden;cursor:zoom-in}
 .goods-pic img{display:block;width:100%;height:100%;object-fit:cover}
@@ -337,6 +337,7 @@ dialog::backdrop{background:rgba(8,24,16,.8)}
 @media(max-width:680px){
   .lead-game,.abilities,.values li{grid-template-columns:minmax(0,1fr)}
   .hero{grid-template-columns:minmax(0,1fr);gap:20px}.me{width:132px}.card{grid-template-columns:minmax(0,1fr);gap:4px;margin-top:16px}
+  .abilities .wide dl{grid-template-columns:auto minmax(0,1fr)}
   .loops,.loops tbody,.loops tr,.loops th,.loops tbody td{display:block;width:auto!important}.loops thead{display:none}
   .loops tbody tr{border-top:1px solid var(--line);padding-block:12px}.loops tbody tr:first-child{border-top:2px solid var(--ink)}.loops tbody tr>*{border:0!important;padding:0}
   .loops tbody td{margin-top:6px}.loops tbody td:before{content:attr(data-k);display:block;font-size:14px;font-weight:700;color:var(--leaf)}
@@ -356,7 +357,7 @@ dialog::backdrop{background:rgba(8,24,16,.8)}
   .games,.games.c4,.games.c5,.split-view .games{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px}.games.few,.split-view .games.few{grid-template-columns:repeat(2,minmax(0,1fr))}
   .games strong{font-size:13px}.games em,.games small{font-size:12.5px}.rest{column-gap:16px}.rest li{font-size:13.5px}
   .fan-life{grid-template-columns:minmax(0,1fr)}.goods-pic{grid-column:1;grid-row:auto}.goods-pic button{max-width:300px}
-  .thumbs button{width:84px;height:84px}.trips{padding-block:36px}.trip-list{margin-top:16px}.trip-list li{gap:0 12px;padding-block:7px}.trip-list time{font-size:13px}.trip-list h3{font-size:15px}.fan-life .trip-list .thumbs button{width:50px;height:50px}.fan-life .trip-list li{padding-block:7px}
+  .thumbs button{width:84px;height:84px}.trips{padding-block:36px}.trip-list{margin-top:16px}.trip-list li{gap:0 12px;padding-block:7px}.trip-list time{font-size:13px}.trip-list h3{font-size:15px}.fan-life .trip-list .thumbs span{width:50px;height:50px}.fan-life .trip-list li{padding-block:7px}
   .notes{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 8px}
   .notes .tall,.notes .wide{grid-row:auto;height:auto}.notes .tall{grid-column:span 2}.notes .wide{grid-column:span 2}
   .notes .tall button,.notes .wide button{flex:none;height:190px}.notes figure:not(.tall):not(.wide) button{height:64px}.notes figcaption{font-size:12.5px}
