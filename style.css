@@ -87,7 +87,7 @@ h4{font-size:17px;font-weight:700;margin-bottom:10px}
 .values li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px 24px;padding-block:18px;border-bottom:1px solid var(--line)}
 .values span{color:var(--sub);padding-top:4px}
 .values b{font-size:clamp(20px,2.1vw,26px);font-weight:800;letter-spacing:-.025em;line-height:1.35}
-.values p{color:var(--sub);max-width:44em;margin-top:4px}
+.values p{color:var(--sub);margin-top:4px}
 
 /* 프로필 */
 .profile{display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:var(--gap);padding-block:clamp(32px,3.6vw,48px) 0}
