@@ -152,15 +152,27 @@ h4{font-size:17px;font-weight:700;margin-bottom:10px}
 .shots img,.shots video{display:block;width:100%;height:100%;object-fit:cover}
 .shots button:hover img{opacity:.86}
 .shots.solo{grid-template-columns:minmax(0,1fr)}.shots.solo button:first-child{grid-row:auto;aspect-ratio:16/9}
-.design{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 20px;margin-top:20px}
+.design{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 24px;margin-top:40px}
 .design button{display:block;width:100%;aspect-ratio:16/9;overflow:hidden;background:#0a1210;cursor:pointer}
 .design img{width:100%;height:100%;object-fit:cover}
-.design h4{font-size:18px;font-weight:800;margin:12px 0 4px}
-.design p{font-size:16px;line-height:1.6;color:var(--sub)}
+.design h4{font-size:22px;font-weight:800;margin:14px 0 4px}
+.design p{font-size:17px;line-height:1.7;color:#33493d}
+.case-head.one{grid-template-columns:minmax(0,1fr)}
+.defair-top{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,5fr);gap:20px clamp(24px,3vw,40px);align-items:start}
+.defair-top p{font-size:18px;line-height:1.65}.defair-top p+p{margin-top:8px}
+.defair-top h4{margin:22px 0 8px;font-size:19px;font-weight:800}
+.defair-top li{padding-block:7px;border-top:1px solid #c3d2c8;font-size:17px}
+.crisis{margin-top:56px;padding:clamp(24px,3vw,40px);background:var(--green-deep);color:#fff}
+.crisis h4{font-size:clamp(24px,2.4vw,30px);font-weight:800;letter-spacing:-.02em;margin:0}
+.crisis dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px clamp(24px,3vw,40px);margin-top:18px}
+.crisis dt{font-size:19px;font-weight:800;color:var(--gold)}
+.crisis dd{font-size:17px;line-height:1.75;margin-top:4px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px;margin-top:48px}
+.pair h4{font-size:19px;font-weight:800}
 .case-body p{color:var(--sub)}.case-body p+p{margin-top:8px}
 .case-body{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:28px var(--gap);margin-top:32px}
 .case-body.two{grid-template-columns:1fr 1fr}
-.case-body li{padding-block:7px;border-top:1px solid var(--line)}
+.case-body li{padding-block:8px;border-top:1px solid #c3d2c8;font-size:17px}.case-body h4{font-size:19px;font-weight:800}
 .case-body dt{font-weight:700}.case-body dd{margin-bottom:12px;color:var(--sub)}
 
 /* 플레이 기록 */
@@ -207,12 +219,12 @@ h4{font-size:17px;font-weight:700;margin-bottom:10px}
 .part{margin-top:18px}
 .split-view{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px;align-items:start}
 .has-rest{grid-template-columns:minmax(0,1fr) minmax(0,1.75fr)}
-.highlight{font-size:17px;font-weight:700;line-height:1.5;color:var(--leaf)}
+.highlight{font-size:18px;font-weight:700;line-height:1.5;color:var(--leaf)}
 .learned h4{font-size:14px;font-weight:500;color:var(--sub);margin-bottom:4px}
 .highlight+.learned{margin-top:12px}
-.learned p{font-size:15.5px;line-height:1.6}
-.learned p+p{margin-top:8px}
-.learned .item b{display:block;color:var(--leaf)}
+.learned p{font-size:16.5px;line-height:1.65}
+.learned p+p{margin-top:14px}
+.learned .item b{display:block;font-size:18px;font-weight:800;line-height:1.45}.learned .item span{color:#33493d}
 .games{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px 12px}
 .games.few,.games.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .games.c5{grid-template-columns:repeat(5,minmax(0,1fr))}
@@ -331,7 +343,6 @@ dialog::backdrop{background:rgba(8,24,16,.8)}
 
 @media(max-width:1000px){
   .profile{grid-template-columns:1fr 1fr}.profile>:last-child{grid-column:1/-1}
-  .design{grid-template-columns:1fr 1fr}
   .case-body{grid-template-columns:1fr 1fr}.flag .case-body>:nth-child(3){grid-column:auto}.case-body>:nth-child(3){grid-column:1/-1}
 }
 @media(max-width:680px){
@@ -362,6 +373,7 @@ dialog::backdrop{background:rgba(8,24,16,.8)}
   .notes .tall,.notes .wide{grid-row:auto;height:auto}.notes .tall{grid-column:span 2}.notes .wide{grid-column:span 2}
   .notes .tall button,.notes .wide button{flex:none;height:190px}.notes figure:not(.tall):not(.wide) button{height:64px}.notes figcaption{font-size:12.5px}
   .road{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 10px;margin-top:20px}.road button{padding:7px 0 6px}.road b{font-size:14px}.road time{font-size:12.5px}.road .pin{right:0;top:9px}.chapters{margin-top:20px}
+  .defair-top,.crisis dl,.pair{grid-template-columns:minmax(0,1fr)}
   .works{gap:14px;margin-top:14px}.works section{display:grid;grid-template-columns:132px minmax(0,1fr);gap:0 12px;align-content:start}.works .trio-pic{grid-row:1/4;align-content:start;gap:4px}.works h4{margin:0;font-size:17px}.works small{font-size:12.5px}.works p{font-size:14px;line-height:1.5;margin-top:3px}
   .chapter header,.works{grid-template-columns:minmax(0,1fr)}.chapter header p{font-size:16.5px}
   .mosaic{grid-template-columns:1fr 1fr;grid-template-rows:none;gap:8px}.mosaic button:first-child{grid-row:auto;grid-column:1/-1;aspect-ratio:16/9}
@@ -378,11 +390,6 @@ dialog::backdrop{background:rgba(8,24,16,.8)}
 [data-fx]:not(.on){opacity:0;transform:translateY(40px)}
 }
 @media print{[data-fx]{opacity:1!important;transform:none!important}}
-/* 디페어 마지막 줄: 글, 전시 부스, 책자 */
-#defair .case-body{grid-template-columns:repeat(3,minmax(0,1fr))}
-#defair .case-body>:nth-child(3){grid-column:auto}
-@media(max-width:1000px){#defair .case-body{grid-template-columns:repeat(2,minmax(0,1fr))}#defair .case-body>:first-child{grid-column:1/-1}}
-@media(max-width:680px){#defair .case-body{grid-template-columns:minmax(0,1fr)}}
 /* 기획 문서: 표지나 제목을 누르면 PDF가 새 탭에서 열림 */
 .docs{background:#fff;padding-block:clamp(56px,7vw,96px)}
 .docs .lead{margin-bottom:28px}

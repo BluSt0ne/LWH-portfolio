@@ -195,7 +195,7 @@ $$('.playclip').forEach(b=>{
    움직임은 style.css의 [data-fx]에서 정하고, 움직임 줄이기 설정이면 전부 끔 */
 const root=document.documentElement,clamp=x=>Math.min(1,Math.max(0,x));
 /* 모든 목차가 같은 방식(아래에서 살짝 올라오며 나타남)으로 등장 */
-const FX='.story h2,.skills h2,.flag h2,.projects h2,.play h2,.trips h2,.case-head,.me,.hero>div,.profile>*,.lead-game,.tiles>*,.road button,.chapters,.abilities section,.values li,.chain,.clips figure,.systems>div,.towers li,.design>div,.case-body>*,.shots button,.trip-list li,.goods-text,.goods-pic,.panel,.docs h2,.doc-list>li';
+const FX='.story h2,.skills h2,.flag h2,.projects h2,.play h2,.trips h2,.case-head,.me,.hero>div,.profile>*,.lead-game,.tiles>*,.road button,.chapters,.abilities section,.values li,.chain,.clips figure,.systems>div,.towers li,.design>div,.case-body>*,.shots button,.defair-top>*,.crisis,.pair>div,.trip-list li,.goods-text,.goods-pic,.panel,.docs h2,.doc-list>li';
 /* 하단 메뉴와 같은 다섯 묶음. 묶음마다 한 번에 나타남 */
 const PARTS='#intro,#projects,#play,#events,#docs';
 let parts=calm?[]:$$(PARTS).map(el=>({el,items:[]}));
