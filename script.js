@@ -159,43 +159,23 @@ $$('.playclip').forEach(b=>{
   new IntersectionObserver(([e])=>e.isIntersecting&&!stop?v.play().catch(()=>{}):v.pause(),{threshold:.3}).observe(b);
 });
 
-/* 연혁: 한 자리에서 내용만 바뀜. 자동으로 넘어가고, 올리면 바로 보이고, 누르면 고정, 다시 누르면 풀림 */
+/* 연혁: 처음에는 넷마블 게임아카데미가 보이고, 누르면 다른 시기로 바뀜 */
 {
-  const road=$('.road'),btns=$$('button',road),pages=$$('.chapter'),story=$('.story');
-  let at=-1,pin=false,near=false,over=false,wait;
-  btns.forEach(b=>b.insertAdjacentHTML('beforeend',PIN+'<i class="bar"></i>'));
-  const status=()=>{
-    road.classList.toggle('run',!calm&&near);
-    road.classList.toggle('hold',pin||over||!near||!!$(':focus-visible',story)||$('#dlg').open);
-    btns.forEach((b,i)=>b.classList.toggle('pinned',pin&&i===at));
-  };
+  const road=$('.road'),btns=$$('button',road),pages=$$('.chapter');
   const show=i=>{
-    if(i!==at){
-      at=i;
-      btns.forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1;$('.bar',b).replaceWith(Object.assign(document.createElement('i'),{className:'bar'}))});
-      pages.forEach((p,j)=>p.classList.toggle('show',j===i));
-    }
-    status();
+    btns.forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});
+    pages.forEach((p,j)=>p.classList.toggle('show',j===i));
   };
-  road.addEventListener('animationend',e=>{if(e.target.className==='bar'&&!road.classList.contains('hold'))show((at+1)%btns.length)});
-  btns.forEach((b,i)=>{
-    b.addEventListener('pointerenter',e=>{clearTimeout(wait);if(e.pointerType==='mouse'&&!pin)wait=setTimeout(()=>show(i),110)});
-    b.onclick=()=>{clearTimeout(wait);pin=!(pin&&i===at);show(i)};
-  });
-  road.onkeydown=e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!d)return;e.preventDefault();show((at+d+btns.length)%btns.length);btns[at].focus({preventScroll:true})};
-  story.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){over=true;status()}});
-  story.addEventListener('pointerleave',()=>{clearTimeout(wait);over=false;status()});
-  ['focusin','focusout'].forEach(t=>story.addEventListener(t,()=>setTimeout(status)));
-  $('#dlg').addEventListener('close',()=>setTimeout(status));
-  new IntersectionObserver(([e])=>{near=e.isIntersecting;status()},{threshold:.3}).observe(story);
-  show(0);
+  btns.forEach((b,i)=>b.onclick=()=>show(i));
+  road.onkeydown=e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!d)return;e.preventDefault();const i=(btns.indexOf(document.activeElement)+d+btns.length)%btns.length;show(i);btns[i].focus({preventScroll:true})};
+  show(Math.max(0,pages.findIndex(p=>p.id==='s-academy')));
 }
 
 /* 스크롤 등장: 파트가 화면에 들어오면 그 파트가 한 번에 나타나고, 다시 올려도 그대로 남음.
    움직임은 style.css의 [data-fx]에서 정하고, 움직임 줄이기 설정이면 전부 끔 */
 const root=document.documentElement,clamp=x=>Math.min(1,Math.max(0,x));
 /* 모든 목차가 같은 방식(아래에서 살짝 올라오며 나타남)으로 등장 */
-const FX='.story h2,.skills h2,.flag h2,.projects h2,.play h2,.trips h2,.case-head,.me,.hero>div,.profile>*,.lead-game,.tiles>*,.road button,.chapters,.abilities section,.values li,.chain,.clips figure,.systems>div,.towers li,.design>div,.case-body>*,.shots button,.defair-top>*,.crisis,.pair>div,.trip-list li,.goods-text,.goods-pic,.panel,.docs h2,.doc-list>li';
+const FX='.story h2,.skills h2,.flag h2,.projects h2,.play h2,.trips h2,.case-head,.me,.hero>div,.fan,.profile>*,.lead-game,.tiles>*,.road button,.chapters,.abilities section,.values li,.chain,.clips figure,.systems>div,.towers li,.design>div,.case-body>*,.shots button,.defair-top>*,.crisis,.pair>div,.trip-list li,.goods-text,.goods-pic,.panel,.docs h2,.doc-list>li';
 /* 하단 메뉴와 같은 다섯 묶음. 묶음마다 한 번에 나타남 */
 const PARTS='#intro,#projects,#play,#events,#docs';
 let parts=calm?[]:$$(PARTS).map(el=>({el,items:[]}));
