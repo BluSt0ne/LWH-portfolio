@@ -141,7 +141,10 @@ h4{font-size:17px;font-weight:700;margin-bottom:10px}
 .systems.trio p{font-size:16px}
 .famo{display:grid;grid-template-columns:minmax(0,600px) minmax(0,1fr);gap:28px;align-items:center;margin-top:40px}
 .famo button{display:block;width:100%;cursor:pointer}.famo video{display:block;width:100%;height:auto}.famo h4{font-size:21px;font-weight:800;margin-bottom:4px}.famo p{color:#dbe9df}
-.towers-title+.chain{margin-top:16px}
+.loop-pic{display:block;width:100%;margin-top:36px;cursor:zoom-in}.loop-pic img{display:block;width:100%;height:auto}
+.systems.trio.field{margin-top:40px}
+.itch{margin-top:10px}.itch a{font-weight:800;color:var(--leaf)}
+.towers img{display:block;width:100%;height:auto;margin-bottom:12px;image-rendering:pixelated;background:#08090b}
 .towers-title{margin-top:56px;font-size:21px;font-weight:800}
 .towers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;font-size:15px;letter-spacing:-.02em;margin-top:12px;color:#c3d6ca}
 .towers button{display:block;width:100%;aspect-ratio:1;overflow:hidden;background:#0a1210;margin-bottom:12px;cursor:pointer}
