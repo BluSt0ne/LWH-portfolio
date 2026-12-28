@@ -13,7 +13,7 @@ function coverStyle(c){
   return `background-image:var(--sheet-${s});background-size:500% 500%;background-position:${n%5*25}% ${Math.floor(n/5)*25}%`;
 }
 
-/* 분석과 적용: 문단은 글, [소제목, 분석한 점, 적용할 곳]은 항목 */
+/* 분석: 문단은 글, [소제목, 분석한 점]은 항목 */
 const learned=l=>(Array.isArray(l)?l:[l]).map(x=>Array.isArray(x)?`<p class="item"><b>${esc(x[0])}</b><span>${esc(x[1])}</span>${x[2]?`<span class="use"><i>적용</i>${esc(x[2])}</span>`:''}</p>`:`<p>${esc(x)}</p>`).join('');
 
 /* 피드: 한 화면에 들어오도록 장르는 작은 버튼으로, 많은 게임은 쪽으로 나눠서 표시 */
@@ -35,7 +35,7 @@ function genreFeed(f){
     ${paid>=1e5?`<div><dt>확인된 금액</dt><dd>${won(paid)} 과금</dd></div>`:''}</dl></header>
   ${f.parts.length>1?`<div class="chips" role="group" aria-label="세부 장르">${f.parts.map((x,i)=>`<button data-part="${i}" aria-pressed="${i===sub}">${esc(x.title)}</button>`).join('')}</div>`:''}
   <div class="part${text||p.highlight?' split-view':''}${p.rest?' has-rest':''}">
-    ${text||p.highlight?`<div class="say">${p.highlight?`<p class="highlight">${p.highlight.split('\n').map(keep).join('<br>')}</p>`:''}${text?wide.matches?`<div class="learned"><h4>분석과 적용</h4>${text}</div>`:`<details class="learned"><summary>분석과 적용 읽기</summary>${text}</details>`:''}</div>`:''}
+    ${text||p.highlight?`<div class="say">${p.highlight?`<p class="highlight">${p.highlight.split('\n').map(keep).join('<br>')}</p>`:''}${text?wide.matches?`<div class="learned"><h4>분석</h4>${text}</div>`:`<details class="learned"><summary>분석 읽기</summary>${text}</details>`:''}</div>`:''}
     <div class="list"><ul class="games${n<5?' few':n<9?' c4':n<11?' c5':''}">${p.games.slice(page*size,(page+1)*size).map(card).join('')}${p.more&&page===pages-1?'<li class="more"><span class="cover" role="img" aria-label="그 밖의 게임">…</span></li>':''}</ul>
       ${p.rest?`<ul class="rest">${p.rest.map(([a,t])=>`<li><b>${esc(a)}</b><span>${esc(t)}</span></li>`).join('')}</ul>`:''}
       ${pages>1?`<div class="chips pages" role="group" aria-label="쪽 번호">${Array.from({length:pages},(_,i)=>`<button data-page="${i}" aria-label="${i+1}쪽" aria-pressed="${i===page}">${i+1}</button>`).join('')}</div>`:''}</div>
